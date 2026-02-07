@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANTX PAINEL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#8b0000 0%,#000 70%);
+  font-family:'Oxanium',sans-serif;
+  color:#fff;
+  overflow:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    radial-gradient(circle at 30% 20%,rgba(255,0,0,.25),transparent 60%),
+    radial-gradient(circle at 70% 80%,rgba(255,0,0,.18),transparent 65%);
+  animation:bgMove 6s infinite alternate ease-in-out;
+}
+@keyframes bgMove{to{transform:scale(1.15)}}
+
+.center{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  z-index:1;
+}
+
+.card{
+  width:92%;
+  max-width:500px;
+  background:rgba(0,0,0,.35);
+  border:2px solid rgba(255,0,0,.8);
+  border-radius:28px;
+  padding:32px 26px;
+  backdrop-filter:blur(18px);
+  box-shadow:0 0 45px rgba(255,0,0,.75);
+  text-align:center;
+}
+
+.title{
+  font-family:'Orbitron',sans-serif;
+  font-size:32px;
+  font-weight:900;
+  color:#ff1a1a;
+  letter-spacing:4px;
+  text-shadow:0 0 35px rgba(255,0,0,1);
+  margin-bottom:26px;
+}
+
+.support{
+  position:fixed;
+  top:16px;
+  right:22px;
+  font-family:'Orbitron',sans-serif;
+  font-size:13px;
+  letter-spacing:2px;
+  color:#ff1a1a;
+  cursor:pointer;
+  text-shadow:0 0 15px red;
+  z-index:2;
+}
+
+button,select{
+  width:100%;
+  padding:14px;
+  margin-top:14px;
+  border-radius:20px;
+  border:2px solid rgba(255,0,0,.7);
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  font-size:14px;
+}
+
+button{
+  font-family:'Orbitron',sans-serif;
+  letter-spacing:2px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff0000,#5a0000);
+}
+
+.hidden{display:none}
+
+.result{
+  margin-top:18px;
+  background:rgba(0,0,0,.55);
+  padding:18px;
+  border-radius:22px;
+  border:1px solid rgba(255,0,0,.7);
+  line-height:1.7;
+  text-align:left;
+}
+
+.switch{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:14px 0;
+}
+.toggle{
+  width:54px;
+  height:28px;
+  background:#222;
+  border-radius:20px;
+  position:relative;
+  cursor:pointer;
+}
+.toggle::before{
+  content:"";
+  width:24px;
+  height:24px;
+  background:#fff;
+  border-radius:50%;
+  position:absolute;
+  top:2px;
+  left:2px;
+  transition:.3s;
+}
+.toggle.active{background:#2ecc71}
+.toggle.active::before{left:28px}
+</style>
+</head>
+
+<body>
+
+<div class="support" onclick="window.open('https://discord.gg/santxsensi')">SUPORTE</div>
+
+<div class="center" id="home">
+  <div class="card">
+    <div class="title">SANTX PAINEL 🩸</div>
+    <button onclick="enter()">ENTRAR</button>
+  </div>
+</div>
+
+<div class="center hidden" id="panel">
+  <div class="card">
+    <button onclick="ios()">GERADOR DE SENSI iOS</button>
+    <button onclick="android()">GERADOR DE SENSI ANDROID</button>
+    <button onclick="aim()">AIM PRECISION</button>
+    <button onclick="fps()">FPS BOOSTER</button>
+    <div id="content"></div>
+  </div>
+</div>
+
+<script>
+const home=document.getElementById("home");
+const panel=document.getElementById("panel");
+const content=document.getElementById("content");
+const r=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+
+function enter(){home.classList.add("hidden");panel.classList.remove("hidden");}
+
+function sangue(botao){
+  if(botao<=25) return "Desativado (Mais FPS)";
+  if(botao<=30) return "Escuro (Equilibrado)";
+  return "Vermelho (Mais Visível)";
+}
+
+function gerar(base){
+  const botao=r(22,36);
+  content.innerHTML=`
+  <div class="result">
+  🎯 Geral: ${base+r(4,7)}<br>
+  🔴 Ponto Vermelho: ${base-10+r(4,6)}<br>
+  🔍 2X: ${base-22+r(4,6)}<br>
+  🔭 4X: ${base-36+r(3,5)}<br><br>
+  🔘 Botão de Atirar: ${botao}<br>
+  🩸 Sangue: ${sangue(botao)}<br><br>
+  <b style="color:#ff1a1a">⚡ AUXÍLIO DE MIRA PERFEITAMENTE CALIBRADO</b>
+  </div>`;
+}
+
+function ios(){
+  content.innerHTML=`
+  <select>
+    <option>iPhone 6s até 8 Plus</option>
+    <option>iPhone X até 11</option>
+    <option>iPhone 12 até 13 Pro Max</option>
+    <option>iPhone 14 até 15 Pro Max</option>
+    <option>iPhone 16 até 17 Pro Max</option>
+  </select>
+  <select>
+    <option>Sensi Alta</option>
+    <option>Sensi Média</option>
+    <option>Sensi Baixa</option>
+  </select>
+  <button onclick="gerar(175)">GERAR</button>`;
+}
+
+function android(){
+  content.innerHTML=`
+  <select>
+    <option>Samsung</option><option>Xiaomi</option><option>Motorola</option>
+    <option>Realme</option><option>Asus</option><option>Oppo</option>
+    <option>Vivo</option><option>OnePlus</option>
+  </select>
+  <select>
+    <option>Sensi Alta</option>
+    <option>Sensi Média</option>
+    <option>Sensi Baixa</option>
+  </select>
+  <button onclick="gerar(172)">GERAR</button>`;
+}
+
+function aim(){
+  content.innerHTML=`
+  <select>
+    <option>Sensi Alta</option>
+    <option>Sensi Média</option>
+    <option>Sensi Baixa</option>
+  </select>
+  <button onclick="gerar(178)">GERAR</button>`;
+}
+
+function fps(){
+  content.innerHTML=`
+  <div class="switch"><span>Melhorar FPS</span><div class="toggle" onclick="this.classList.toggle('active')"></div></div>
+  <div class="switch"><span>Melhorar Touch</span><div class="toggle" onclick="this.classList.toggle('active')"></div></div>
+  <div class="switch"><span>Otimizar Sensibilidade</span><div class="toggle" onclick="this.classList.toggle('active')"></div></div>
+  <button onclick="window.location.href='intent://com.dts.freefireth#Intent;scheme=android-app;package=com.dts.freefireth;end'">
+  ENTRAR NO FREE FIRE</button>`;
+}
+</script>
+
+</body>
+</html>
